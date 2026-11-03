@@ -114,7 +114,7 @@ export const HQHeader = ({ current = 'home' }) => {
 const FOOTER_COLS = [
   { h: 'サービス', l: [['/services/', 'サービス領域'], ['/works/handy/', 'ハンディターミナル導入事例'], ['/led-guide/', '棚下LEDガイド'], ['/process/', '発注の流れ・予算感']] },
   { h: '会社・実績', l: [['/about/', '会社情報'], ['/works/', '実績一覧'], ['/docs/', '作品・事例リスト'], ['/resources/', '資料']] },
-  { h: 'コンタクト', l: [['/contact/', 'お問い合わせ'], ['ext:https://nefry.studio', 'Nefry'], ['ext:https://github.com/hirameq', 'GitHub']] },
+  { h: 'コンタクト', l: [['/contact/', 'お問い合わせ'], ['/privacy/', 'プライバシーポリシー'], ['ext:https://nefry.studio', 'Nefry'], ['ext:https://github.com/hirameq', 'GitHub']] },
 ];
 
 export const HQFooter = () => {
