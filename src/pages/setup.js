@@ -37,6 +37,16 @@ const guides = [
       '「最新版です」に変われば、更新は完了です。',
     ],
     note: '新しいバージョンは自動では入りません。ご案内があったときに、この手順で更新してください。' },
+  { id: 'pc', no: '05', file: 'setup-pc', t: 'パソコンのセットアップ', dur: '約1分5秒',
+    steps: [
+      'パソコンのブラウザでダウンロードのページを開き、ダウンロードボタンを押してZIPファイルを保存します。',
+      'ZIPを右クリックし、「すべて展開」を押します。',
+      '展開してできた hirameq-updater.exe をダブルクリックします。「PCが保護されました」と出たら「詳細情報」→「実行」、「許可しますか？」と出たら「はい」を押します。',
+      'デスクトップに入口ができれば、インストールは完了です。',
+      'ログインの画面でログインコードを入れて「ログイン」を押し、アプリの一覧が出ればセットアップは完了です。',
+    ],
+    url: 'https://app.hirameq.jp/download/pc',
+    note: 'ZIPの中のファイルを、展開せずにダブルクリックしないでください。ログインコードはパソコン1台に1本です（ハイフン「-」は入れなくても大丈夫です）。' },
 ];
 
 function Guide({g}) {
@@ -75,7 +85,7 @@ export default function Setup() {
     <HQPage current="resources" includeCTA={false}>
       <Head>
         <title>導入済み端末の設定手順 | 合同会社HirameQ</title>
-        <meta name="description" content="HirameQ のアプリを導入いただいたお客様向けの、端末の設定手順（Wi-Fi設定・HirameQ App Store のインストールと設定・アプリの更新）の動画です。"/>
+        <meta name="description" content="HirameQ のアプリを導入いただいたお客様向けの、端末の設定手順（Wi-Fi設定・HirameQ App Store のインストールと設定・アプリの更新）と、パソコンのセットアップの動画です。"/>
       </Head>
 
       <section style={{ background: HQ.bgAlt, borderBottom: `1px solid ${HQ.line}` }}>
@@ -90,8 +100,8 @@ export default function Setup() {
           <div className="hq-eyebrow">SETUP GUIDE</div>
           <h1 className="hq-h1" style={{ marginTop: 14, fontSize: 40 }}>導入済み端末の設定手順</h1>
           <p style={{ fontSize: 15, color: HQ.sub, lineHeight: 2, marginTop: 20, maxWidth: 780 }}>
-            HirameQ のアプリを導入いただいたお客様向けの、端末（Android）の設定手順です。
-            初めて設定するときは、01 から順にご覧ください。
+            HirameQ のアプリを導入いただいたお客様向けの、端末（Android）とパソコンの設定手順です。
+            端末を初めて設定するときは、01 から順にご覧ください。パソコンは 05 をご覧ください。
           </p>
           <div style={{ marginTop: 18, padding: '14px 18px', background: '#fff', border: `1px dashed ${HQ.blue}66`, borderRadius: 8, fontSize: 13, color: HQ.sub, lineHeight: 1.85, maxWidth: 780 }}>
             このページは<b style={{ color: HQ.ink }}>ご契約いただいたお客様の作業手順</b>です。
