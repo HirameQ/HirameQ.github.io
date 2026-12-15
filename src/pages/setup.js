@@ -47,6 +47,13 @@ const guides = [
     ],
     url: 'https://app.hirameq.jp/download/pc',
     note: 'ZIPの中のファイルを、展開せずにダブルクリックしないでください。ログインコードはパソコン1台に1本です（ハイフン「-」は入れなくても大丈夫です）。' },
+  { id: 'logs', no: '06', file: 'send-logs', t: 'トラブルのときの記録の送り方', dur: '約1分40秒',
+    steps: [
+      '端末のログ：トラブルが起きた端末で HirameQ App Store を開き、右上の ⓘ →「ログを送信」を押します。「ログを送信しました」と出れば完了です。',
+      'パソコンのログ：「HirameQ アプリ更新」を開き、右上の「設定」→「調査用データ」の「送る」を押します。「…件を送りました」と出れば完了です。',
+      '業務データ（担当者から指示があったときだけ）：「設定」→「業務データ」の欄で、担当者がお伝えしたアプリを選び、「送る」を押します。',
+    ],
+    note: 'トラブルが起きたら、まず端末とパソコンのログを送ってください。ボタンを押すだけで送れます。ログには入力した値・業務データ・パスワードは含まれません。業務データ（品番・数量・氏名など）は、指示があったときだけ送ってください。' },
 ];
 
 function Guide({g}) {
@@ -85,7 +92,7 @@ export default function Setup() {
     <HQPage current="resources" includeCTA={false}>
       <Head>
         <title>導入済み端末の設定手順 | 合同会社HirameQ</title>
-        <meta name="description" content="HirameQ のアプリを導入いただいたお客様向けの、端末の設定手順（Wi-Fi設定・HirameQ App Store のインストールと設定・アプリの更新）と、パソコンのセットアップの動画です。"/>
+        <meta name="description" content="HirameQ のアプリを導入いただいたお客様向けの、端末の設定手順（Wi-Fi設定・HirameQ App Store のインストールと設定・アプリの更新）と、パソコンのセットアップ、トラブルのときの記録の送り方の動画です。"/>
       </Head>
 
       <section style={{ background: HQ.bgAlt, borderBottom: `1px solid ${HQ.line}` }}>
@@ -101,7 +108,7 @@ export default function Setup() {
           <h1 className="hq-h1" style={{ marginTop: 14, fontSize: 40 }}>導入済み端末の設定手順</h1>
           <p style={{ fontSize: 15, color: HQ.sub, lineHeight: 2, marginTop: 20, maxWidth: 780 }}>
             HirameQ のアプリを導入いただいたお客様向けの、端末（Android）とパソコンの設定手順です。
-            端末を初めて設定するときは、01 から順にご覧ください。パソコンは 05 をご覧ください。
+            端末を初めて設定するときは、01 から順にご覧ください。パソコンは 05、トラブルが起きたときは 06 をご覧ください。
           </p>
           <div style={{ marginTop: 18, padding: '14px 18px', background: '#fff', border: `1px dashed ${HQ.blue}66`, borderRadius: 8, fontSize: 13, color: HQ.sub, lineHeight: 1.85, maxWidth: 780 }}>
             このページは<b style={{ color: HQ.ink }}>ご契約いただいたお客様の作業手順</b>です。
@@ -118,7 +125,7 @@ export default function Setup() {
         <div className="hq-wrap" style={{ paddingTop: 24, paddingBottom: 72 }}>
           {guides.map(g => <Guide key={g.id} g={g}/>)}
           <div style={{ borderTop: `1px solid ${HQ.line}`, paddingTop: 32, fontSize: 13, color: HQ.sub, lineHeight: 1.9 }}>
-            手順どおりに進まないときは、画面の状態（写真で構いません）とアプリのバージョンを添えて、
+            手順どおりに進まないときは、<a href="#logs" style={{ color: HQ.blue, fontWeight: 600 }}>06 の手順</a>で記録を送ったうえで、画面の状態（写真で構いません）とアプリのバージョンを添えて、
             <Link to="/contact/" style={{ color: HQ.blue, fontWeight: 600 }}>お問い合わせ</Link>（info at hirameq.jp）からご連絡ください。
           </div>
         </div>
