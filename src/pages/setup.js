@@ -56,6 +56,25 @@ const guides = [
     note: 'トラブルが起きたら、まず端末とパソコンのログを送ってください。ボタンを押すだけで送れます。ログには入力した値・業務データ・パスワードは含まれません。業務データ（品番・数量・氏名など）は、指示があったときだけ送ってください。' },
 ];
 
+// ★お客様へ「この手順を見てください」と送るための口。見出しの横の「リンクをコピー」で
+//   https://hirameq.jp/setup/#<id> を写す（見出しを押してもアドレス欄がそのリンクになる）。
+function CopyLink({id}) {
+  const [done, setDone] = React.useState(false);
+  const copy = () => {
+    const url = `${window.location.origin}${window.location.pathname}#${id}`;
+    const ok = () => { setDone(true); setTimeout(() => setDone(false), 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, () => { window.location.hash = id; });
+    else window.location.hash = id;
+  };
+  return (
+    <button type="button" onClick={copy} title="この手順へのリンクをコピーします"
+      style={{ marginTop: 10, fontSize: 12, padding: '4px 12px', borderRadius: 6, cursor: 'pointer',
+        border: `1px solid ${HQ.blue}66`, background: done ? HQ.blueLight : '#fff', color: HQ.blueDark, fontWeight: 600 }}>
+      {done ? '✓ コピーしました' : '🔗 この手順のリンクをコピー'}
+    </button>
+  );
+}
+
 function Guide({g}) {
   const src = useBaseUrl(`/video/${g.file}.mp4`);
   const poster = useBaseUrl(`/video/${g.file}.jpg`);
@@ -67,7 +86,10 @@ function Guide({g}) {
         </video>
         <div>
           <div style={{ fontSize: 11, color: HQ.blue, fontWeight: 700, letterSpacing: 2, fontFamily: 'ui-monospace, monospace' }}>STEP {g.no} ・ {g.dur}</div>
-          <h2 className="hq-h3" style={{ marginTop: 8, fontSize: 22 }}>{g.t}</h2>
+          <h2 className="hq-h3" style={{ marginTop: 8, fontSize: 22 }}>
+            <a href={`#${g.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>{g.t}</a>
+          </h2>
+          <CopyLink id={g.id}/>
           <ol style={{ margin: '14px 0 0', paddingLeft: 20, fontSize: 14, lineHeight: 1.9 }}>
             {g.steps.map(s => <li key={s} style={{ marginBottom: 4 }}>{s}</li>)}
           </ol>
