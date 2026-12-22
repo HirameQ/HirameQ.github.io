@@ -15,7 +15,7 @@ import LedShelf from '../../components/LedShelf';
 //   → 導入後に困らないか・いくらか → どう始めるか。資料の章立て（3つの働き・共通の土台）は持ち込まない。
 
 const TITLE = 'キーエンス ハンディターミナルの業務アプリ開発・導入事例（BT-A1000 / BT-A2000）| 合同会社HirameQ';
-const DESC = 'キーエンスのハンディターミナル（BT-A1000 / BT-A2000）向けに、受入検品・出荷検品・検査・在庫管理の業務アプリを開発しています。製造業・食品など7社の導入事例と実際の画面、重量計・ラベルプリンターなどの機器連携をご紹介します。';
+const DESC = 'キーエンスのハンディターミナル（BT-A1000 / BT-A2000）向けに、受入検品・出荷検品・検査・在庫管理の業務アプリを開発しています。製造業・食品など7社の導入事例と実際の画面、重量計・ラベルプリンター・大きなモニタなどの機器連携をご紹介します。';
 
 const jobs = [
   { id: 'in', t: '受入・入庫' },
@@ -66,6 +66,7 @@ const caseByKey = Object.fromEntries(cases.map(c => [c.k, c]));
 const devices = [
   { t: '重量計', d: '秤の値を端末で受け取り、1個あたりの重さから個数を出します。', ex: 'ネジなど小物の数取り／入荷数の確認', st: 'A&D EW-1500i で実機確認済み' },
   { t: '棚のLED（光で示す）', d: '札を読むと、該当する棚が決めた色で光ります。もう一度読むと消えます。', ex: '取る棚を光で示すピッキング', st: '実機で動作を確認済み（デモ機あり）', to: '#led', link: '下の棚下LEDガイドを見る ↓' },
+  { t: '大きなモニタ（大画面表示）', d: '読んだ結果や次に取る棚・組立の手順を、その場でモニタに大きく映します。違う品物を読むと画面が赤くなって止まります。', ex: '照合の結果を周りにも見せる／組立手順を1枚ずつ送る', st: '試作機で動作を確認済み（デモ機あり）', to: '#big-screen', link: '上の操作デモ動画を見る ↑' },
   { t: 'デジタルメジャー', d: '測ってボタンを押すと、長さが端末に入ります。書き写しが要りません。', ex: '寸法の記録と一覧への書き出し', st: 'ヤマヨ DTM-20S で実機確認済み' },
   { t: 'ラベルプリンター', d: '照合が通ったときだけ、その場でQRラベルや棚の札を刷ります。', ex: '受入時の置き場札／端数ラベルの出し直し', st: 'Brother QL-820NWB で印字まで確認済み' },
   { t: '事務所のプリンター・複合機', d: 'チェックシート・棚の札・社員証をPCから刷ります。FAXで届いた明細書も取り込めます。', ex: '検査のチェックシート（F社）／FAXの明細書（G社）' },
@@ -184,7 +185,7 @@ function CaseBlock({c}) {
 
 export default function Handy() {
   const brokenLinks = useBrokenLinks();
-  ['trouble', 'cases', 'devices', 'led', 'weighing', 'faq', 'start', ...cases.map(c => `case-${c.k}`)].forEach(id => brokenLinks.collectAnchor(id));
+  ['trouble', 'cases', 'devices', 'big-screen', 'led', 'weighing', 'faq', 'start', ...cases.map(c => `case-${c.k}`)].forEach(id => brokenLinks.collectAnchor(id));
   const [job, setJob] = useState('all');
   const shown = job === 'all' ? cases : cases.filter(c => c.jobs.includes(job));
   const pickJob = id => {
@@ -203,6 +204,8 @@ export default function Handy() {
   };
   const demo = useBaseUrl('/video/demo-weighing-scale.mp4');
   const demoPoster = useBaseUrl('/video/demo-weighing-scale.jpg');
+  const bigScreen = useBaseUrl('/video/demo-big-screen.mp4');
+  const bigScreenPoster = useBaseUrl('/video/demo-big-screen.jpg');
   const tabStyle = active => ({
     padding: '8px 16px', borderRadius: 999, cursor: 'pointer', fontSize: 13, fontFamily: 'inherit',
     border: `1px solid ${active ? HQ.blue : HQ.line}`, background: active ? HQ.blue : '#fff', color: active ? '#fff' : HQ.ink, fontWeight: active ? 600 : 400,
@@ -286,7 +289,7 @@ export default function Handy() {
       {/* 機器 */}
       <section id="devices" style={{ scrollMarginTop: 80 }}>
         <div className="hq-wrap" style={{ paddingTop: 80, paddingBottom: 72 }}>
-          <SectionHead eyebrow="DEVICES" title="重量計・プリンターなどの機器ともつなげます" lead="読み取りだけでは手が残る作業も、機器をキーエンスのハンディターミナルにつなぐと端末の中で完結します。"/>
+          <SectionHead eyebrow="DEVICES" title="重量計・プリンター・モニタなどの機器ともつなげます" lead="読み取りだけでは手が残る作業も、機器をキーエンスのハンディターミナルにつなぐと端末の中で完結します。"/>
 
           <div className="hq-g2" style={{ alignItems: 'center', marginBottom: 32, padding: 24, border: `1px solid ${HQ.line}`, borderRadius: 8, background: HQ.bgAlt }}>
             <video className="hq-video" controls preload="none" poster={demoPoster} playsInline>
@@ -297,6 +300,19 @@ export default function Handy() {
               <div className="hq-h3" style={{ marginTop: 8 }}>重量計 × ハンディ端末</div>
               <p style={{ fontSize: 13, color: HQ.sub, lineHeight: 1.95, marginTop: 10, marginBottom: 0 }}>
                 品物を重量計に置くだけで、重さがそのまま手元の端末に届きます。1個あたりの重さを登録した品目は、重さから個数を自動で出すので、人が数える必要がありません。
+              </p>
+            </div>
+          </div>
+
+          <div id="big-screen" className="hq-g2" style={{ scrollMarginTop: 96, alignItems: 'center', marginBottom: 32, padding: 24, border: `1px solid ${HQ.line}`, borderRadius: 8, background: HQ.bgAlt }}>
+            <video className="hq-video" controls preload="none" poster={bigScreenPoster} playsInline>
+              <source src={bigScreen} type="video/mp4"/>
+            </video>
+            <div>
+              <div style={{ fontSize: 11, color: HQ.blue, fontWeight: 700, letterSpacing: 2 }}>操作デモ動画（約45秒）</div>
+              <div className="hq-h3" style={{ marginTop: 8 }}>大きなモニタ × ハンディ端末</div>
+              <p style={{ fontSize: 13, color: HQ.sub, lineHeight: 1.95, marginTop: 10, marginBottom: 0 }}>
+                ハンディで読むと、次に取る棚や照合の結果が、そのまま大きなモニタに映ります。違う品物を読むと画面が赤くなるので、本人だけでなく周りの人も止まったことに気づけます。組立の手順やお知らせの文字も、ハンディから1枚ずつ送れます。モニタの横にパソコンは要りません。
               </p>
             </div>
           </div>
